@@ -5,9 +5,6 @@
 }:
 let
   username = config.system.primaryUser;
-  commonCasks = [
-    "chatgpt"
-  ];
 in
 {
   imports = [
@@ -25,7 +22,6 @@ in
     brews = [
       "brew-cask-completion"
     ];
-    casks = commonCasks;
     masApps = { };
   };
 

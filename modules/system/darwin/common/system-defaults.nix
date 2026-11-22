@@ -4,12 +4,11 @@ let
   homeDirectory = "/Users/${username}";
   dockApps = [
     "/System/Applications/Apps.app"
-    "${homeDirectory}/Applications/Home Manager Apps/Google Chrome.app"
-    "${homeDirectory}/Applications/Home Manager Apps/iTerm2.app"
-    "/Applications/ChatGPT.app"
     "/Applications/Clash Verge.app"
+    "${homeDirectory}/Applications/Home Manager Apps/Google Chrome.app"
+    "${homeDirectory}/Applications/Home Manager Apps/T3 Code (Beta).app"
+    "${homeDirectory}/Applications/Home Manager Apps/iTerm2.app"
     "${homeDirectory}/Applications/Home Manager Apps/Zed.app"
-    "${homeDirectory}/Applications/Home Manager Apps/Obsidian.app"
     "/System/Applications/Messages.app"
     "/System/Applications/Mail.app"
     "/System/Applications/Maps.app"
