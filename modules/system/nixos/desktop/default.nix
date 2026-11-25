@@ -1,6 +1,7 @@
 { pkgs, ... }:
 {
   imports = [
+    ./chrome.nix
     ./peripherals.nix
     ./stylix.nix
     ./niri.nix

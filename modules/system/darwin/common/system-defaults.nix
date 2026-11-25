@@ -66,6 +66,13 @@ in
       };
     };
 
+    CustomSystemPreferences = {
+      "/Library/Preferences/com.google.Chrome" = {
+        DnsOverHttpsMode = "off";
+        WebRtcIPHandling = "default_public_interface_only";
+      };
+    };
+
     screencapture = {
       location = "${homeDirectory}/Pictures";
     };
@@ -77,5 +84,7 @@ in
 
   system.activationScripts.postActivation.text = ''
     chflags nohidden "${homeDirectory}/Library" || true
+    chmod 644 /Library/Preferences/com.google.Chrome.plist 2>/dev/null || true
+    killall cfprefsd 2>/dev/null || true
   '';
 }
