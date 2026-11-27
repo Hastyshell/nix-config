@@ -22,6 +22,9 @@ in
     brews = [
       "brew-cask-completion"
     ];
+    casks = [
+      "tailscale-app"
+    ];
     masApps = { };
   };
 
