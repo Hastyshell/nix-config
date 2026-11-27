@@ -2,8 +2,8 @@
 {
   hostname = "hasty-worker";
   username = "hastyshell";
-  fullName = "Hastyshell";
-  email = "tangsiyang@xiaohongshu.com";
+  fullName = "Siyang Tang";
+  email = "tangsiyang2001@gmail.com";
 
   modules = [
     self.customOptions
