@@ -1,4 +1,4 @@
-{ darwinAutostart, ... }:
+{ inputs, ... }:
 {
-  launchd.agents.orbstack = darwinAutostart.openAppPath "/Applications/OrbStack.app";
+  launchd.agents.orbstack = inputs.self.lib.darwin.openAppPath "/Applications/OrbStack.app";
 }
