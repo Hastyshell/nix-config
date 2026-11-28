@@ -15,6 +15,7 @@
 | --- | --- | --- | --- |
 | `hasty-desktop` | NixOS | `x86_64-linux` | 日常主力机：NVIDIA、Lanzaboote 安全启动、Niri、greetd、Waybar、Walker、Thunar、Sunshine |
 | `vmware-desktop` | NixOS | `x86_64-linux` | 虚拟机桌面：Niri、greetd、Walker、Thunar、Sunshine（无 NVIDIA、安全启动与 Waybar） |
+| `hasty-homeserver` | nix-darwin | `aarch64-darwin` | Mac mini 家庭服务器：与 `hasty-mba` 一致，额外安装 OrbStack 并配置登录自启（[部署指南](./hosts/darwin/README.md)） |
 | `hasty-mba` | nix-darwin | `aarch64-darwin` | 个人 MacBook：nix-darwin、Home Manager、nix-homebrew、macOS defaults（[部署指南](./hosts/darwin/README.md)） |
 | `hasty-worker` | nix-darwin | `aarch64-darwin` | 工作 Mac：共享 Darwin 基础配置，叠加工作应用与 Zed/Codex 覆盖（[部署指南](./hosts/darwin/README.md)） |
 | `hasty-earningd` | Home Manager | `aarch64-linux` | 工作 Coder 开发环境（Rocky Linux 9），独立 CLI 配置（[部署指南](./hosts/home/hasty-earningd/README.md)） |

@@ -14,6 +14,15 @@ let
   openForegroundHomeManagerApp = name: openAppPathWithArgs [ ] "${homeManagerApps}/${name}.app";
 in
 {
+  lib.darwinAutostart = {
+    inherit
+      openAppPath
+      openAppPathWithArgs
+      openHomeManagerApp
+      openForegroundHomeManagerApp
+      ;
+  };
+
   launchd.agents = {
     clash-verge = openAppPath "/Applications/Clash Verge.app";
     maccy = openForegroundHomeManagerApp "Maccy";
