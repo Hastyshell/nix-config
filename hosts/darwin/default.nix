@@ -82,6 +82,7 @@ let
     };
 
   hosts = [
+    (import ./hasty-homeserver { inherit self; })
     (import ./hasty-mba { inherit self; })
     (import ./hasty-worker { inherit self; })
   ];

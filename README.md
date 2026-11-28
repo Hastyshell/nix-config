@@ -15,6 +15,7 @@ Personal Nix flake (`flake-parts`, 26.05) managing NixOS Wayland desktops, macOS
 | --- | --- | --- | --- |
 | `hasty-desktop` | NixOS | `x86_64-linux` | Daily driver: NVIDIA, Lanzaboote secure boot, Niri, greetd, Waybar, Walker, Thunar, Sunshine |
 | `vmware-desktop` | NixOS | `x86_64-linux` | VM desktop: Niri, greetd, Walker, Thunar, Sunshine (no NVIDIA, secure boot, or Waybar) |
+| `hasty-homeserver` | nix-darwin | `aarch64-darwin` | Mac mini homeserver: matches `hasty-mba` plus OrbStack cask and login autostart ([guide](./hosts/darwin/README.md)) |
 | `hasty-mba` | nix-darwin | `aarch64-darwin` | Personal MacBook: nix-darwin, Home Manager, nix-homebrew, macOS defaults ([guide](./hosts/darwin/README.md)) |
 | `hasty-worker` | nix-darwin | `aarch64-darwin` | Work Mac: shared Darwin stack with work casks and Zed/Codex overrides ([guide](./hosts/darwin/README.md)) |
 | `hasty-earningd` | Home Manager | `aarch64-linux` | Work Coder workspace (Rocky Linux 9), standalone CLI ([guide](./hosts/home/hasty-earningd/README.md)) |

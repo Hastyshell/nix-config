@@ -2,10 +2,11 @@
 
 This directory defines macOS hosts managed with `nix-darwin`, Home Manager, and `nix-homebrew`:
 
+- `hasty-homeserver`: Mac mini homeserver (`aarch64-darwin`)
 - `hasty-mba`: personal MacBook Air (`aarch64-darwin`)
 - `hasty-worker`: work Mac (`aarch64-darwin`)
 
-All commands below assume you are at the repository root. Replace `hasty-mba` with `hasty-worker` when targeting the work machine.
+All commands below assume you are at the repository root. Replace `hasty-mba` with `hasty-homeserver` or `hasty-worker` when targeting another macOS machine.
 
 ## First Deployment
 
