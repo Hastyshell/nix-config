@@ -47,7 +47,6 @@ Personal Nix flake (`flake-parts`, 26.05) managing NixOS Wayland desktops, macOS
 │   ├── nixos/         # NixOS hosts (nixosConfigurations)
 │   ├── darwin/        # macOS hosts (darwinConfigurations) + macOS deployment guide
 │   └── home/          # Standalone Home Manager hosts (homeConfigurations)
-├── lib/               # Shared flake helper functions (flake.lib)
 ├── modules/
 │   ├── system/        # Shared, NixOS, and nix-darwin system modules
 │   └── home/          # Shared CLI, cross-platform desktop, Linux desktop, and Darwin desktop modules

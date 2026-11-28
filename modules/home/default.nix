@@ -1,4 +1,8 @@
 {
+  imports = [
+    ./darwin/lib.nix
+  ];
+
   flake.homeModules = {
     default = import ./common;
     desktop = import ./desktop;

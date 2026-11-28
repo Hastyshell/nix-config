@@ -47,7 +47,6 @@
 │   ├── nixos/         # NixOS 主机定义（nixosConfigurations）
 │   ├── darwin/        # macOS 主机定义（darwinConfigurations）与部署排障指南
 │   └── home/          # 独立 Home Manager 主机定义（homeConfigurations）
-├── lib/               # 共享 flake helper 函数（flake.lib）
 ├── modules/
 │   ├── system/        # 通用、NixOS 与 nix-darwin 系统模块
 │   └── home/          # 通用 CLI、跨平台桌面、Linux 桌面与 Darwin 桌面模块

@@ -76,7 +76,6 @@
     flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
         ./hosts
-        ./lib
         ./modules
         ./options
       ];
