@@ -1,12 +1,28 @@
-{ config, inputs, ... }:
+{ config, ... }:
 let
-  inherit (inputs.self.lib.darwin) openAppPath openAppPathWithArgs;
   homeManagerApps = "${config.home.homeDirectory}/${config.targets.darwin.copyApps.directory}";
 
+  openAppPathWithArgs = openArgs: appPath: {
+    enable = true;
+    config = {
+      ProgramArguments = [ "/usr/bin/open" ] ++ openArgs ++ [ appPath ];
+      RunAtLoad = true;
+    };
+  };
+  openAppPath = openAppPathWithArgs [ "-gj" ];
   openHomeManagerApp = name: openAppPath "${homeManagerApps}/${name}.app";
   openForegroundHomeManagerApp = name: openAppPathWithArgs [ ] "${homeManagerApps}/${name}.app";
 in
 {
+  lib.darwinAutostart = {
+    inherit
+      openAppPath
+      openAppPathWithArgs
+      openHomeManagerApp
+      openForegroundHomeManagerApp
+      ;
+  };
+
   launchd.agents = {
     clash-verge = openAppPath "/Applications/Clash Verge.app";
     maccy = openForegroundHomeManagerApp "Maccy";
