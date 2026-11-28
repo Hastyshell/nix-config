@@ -51,9 +51,12 @@ in
     NSGlobalDomain = {
       AppleInterfaceStyle = "Dark";
       AppleInterfaceStyleSwitchesAutomatically = false;
+      AppleMeasurementUnits = "Centimeters";
+      AppleMetricUnits = 1;
       ApplePressAndHoldEnabled = false;
       AppleShowAllExtensions = true;
       AppleShowAllFiles = true;
+      AppleTemperatureUnit = "Celsius";
       InitialKeyRepeat = 10;
       KeyRepeat = 1;
       _HIHideMenuBar = false;
@@ -61,6 +64,13 @@ in
     };
 
     CustomUserPreferences = {
+      NSGlobalDomain = {
+        AppleLanguages = [
+          "zh-Hans-US"
+          "en-US"
+        ];
+        AppleLocale = "zh-Hans_US";
+      };
       "com.apple.desktopservices" = {
         DSDontWriteNetworkStores = true;
         DSDontWriteUSBStores = true;
@@ -68,6 +78,14 @@ in
     };
 
     CustomSystemPreferences = {
+      "/Library/Preferences/.GlobalPreferences" = {
+        AppleLanguages = [
+          "zh-Hans-US"
+          "en-US"
+        ];
+        AppleLocale = "zh_Hans_US";
+        Country = "US";
+      };
       "/Library/Preferences/com.google.Chrome" = {
         DnsOverHttpsMode = "off";
         WebRtcIPHandling = "default_public_interface_only";
@@ -85,6 +103,7 @@ in
 
   system.activationScripts.postActivation.text = ''
     chflags nohidden "${homeDirectory}/Library" || true
+    chmod 644 /Library/Preferences/.GlobalPreferences.plist 2>/dev/null || true
     chmod 644 /Library/Preferences/com.google.Chrome.plist 2>/dev/null || true
     killall cfprefsd 2>/dev/null || true
   '';
