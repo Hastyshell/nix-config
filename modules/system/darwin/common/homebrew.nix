@@ -23,7 +23,10 @@ in
       "brew-cask-completion"
     ];
     casks = [
+      "feishu"
       "tailscale-app"
+      "tencent-meeting"
+      "wechat"
     ];
     masApps = { };
   };

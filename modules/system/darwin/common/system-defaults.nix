@@ -9,6 +9,7 @@ let
     "${homeDirectory}/Applications/Home Manager Apps/T3 Code (Beta).app"
     "${homeDirectory}/Applications/Home Manager Apps/iTerm2.app"
     "${homeDirectory}/Applications/Home Manager Apps/Zed.app"
+    "/Applications/WeChat.app"
     "/System/Applications/Messages.app"
     "/System/Applications/Mail.app"
     "/System/Applications/Maps.app"
