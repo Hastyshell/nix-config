@@ -23,6 +23,9 @@ in
       ;
   };
 
+  # Home Manager updates Stats. Its in-app updater can crash during login.
+  targets.darwin.defaults."eu.exelban.Stats"."update-interval" = "Never";
+
   launchd.agents = {
     clash-verge = openAppPath "/Applications/Clash Verge.app";
     maccy = openForegroundHomeManagerApp "Maccy";
