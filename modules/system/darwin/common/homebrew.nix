@@ -26,6 +26,7 @@ in
       "feishu"
       "tailscale-app"
       "tencent-meeting"
+      "uuremote"
       "wechat"
     ];
     masApps = { };
