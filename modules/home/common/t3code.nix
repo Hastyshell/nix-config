@@ -8,6 +8,7 @@
     mutableClientSettings = true;
 
     userSettings = {
+      defaultTheme = "iris";
       projectSettingsFolded = true;
       enableAgentDeviceAccess = true;
       enableDeviceSupport = true;
