@@ -1,10 +1,11 @@
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
-    jetbrains.idea
     getopt
+    jetbrains.idea
     maccy
     mas
     stats
+    unstable.betterdisplay
   ];
 }

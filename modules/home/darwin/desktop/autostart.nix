@@ -27,6 +27,7 @@ in
   targets.darwin.defaults."eu.exelban.Stats"."update-interval" = "Never";
 
   launchd.agents = {
+    betterdisplay = openHomeManagerApp "BetterDisplay";
     clash-verge = openAppPath "/Applications/Clash Verge.app";
     maccy = openForegroundHomeManagerApp "Maccy";
     stats = openHomeManagerApp "Stats";
