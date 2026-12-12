@@ -48,10 +48,11 @@ in
           ]
         else
           [ "Source Han Sans SC" ];
-      # Zed has no density setting: labels, icons and bar heights all scale with this value
-      # (labels render at 14px * size / 16). 15 gives ~13px labels like VS Code's workbench,
-      # keeping the UI text slightly smaller than the 14px editor text.
-      ui_font_size = 15;
+      # Labels, icons and bar heights scale with ui_font_size (default labels at 14px * size / 16,
+      # small status bar labels at 12px * size / 16). 16 (Zed's default) gives 14px file tree/UI
+      # labels matching the editor and 12px status bar text; comfortable density adds roomier UI spacing.
+      ui_font_size = 16;
+      "unstable.ui_density" = "comfortable";
       # Panel inputs default to 12px, which looks undersized next to the editor.
       agent_buffer_font_size = 14;
       git_commit_buffer_font_size = 14;
