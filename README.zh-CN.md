@@ -2,7 +2,7 @@
 
 [English](./README.md) | 简体中文
 
-个人 Nix flake（`flake-parts`，26.05），统一管理 NixOS Wayland 桌面、基于 `nix-darwin` 的 macOS 主机，以及独立 Home Manager 管理的 Linux 开发服务器，覆盖 `x86_64-linux`、`aarch64-linux` 和 `aarch64-darwin`。
+个人 Nix flake（`flake-parts`，26.11），统一管理 NixOS Wayland 桌面、基于 `nix-darwin` 的 macOS 主机，以及独立 Home Manager 管理的 Linux 开发服务器，覆盖 `x86_64-linux`、`aarch64-linux` 和 `aarch64-darwin`。
 
 ## 截图
 
@@ -27,8 +27,8 @@
 - **编辑器**：
   - **Neovim** — 直接引入外部配置 [Hastyshell/diy.nvim](https://github.com/Hastyshell/diy.nvim)（`inputs.nvim-config`），并预装常用 LSP、formatter 与 linter（`nixd`、`lua-language-server`、`stylua`、`nixfmt`、`statix`、`deadnix`、`shellcheck`、`shfmt` 等）。
   - **Zed** — 桌面主机启用；Vim 模式并对齐 `diy.nvim` 键位，Catppuccin Mocha 主题，集成 `nixd`/`rust-analyzer`/`clangd`、direnv 与 Codex ACP。
-- **AI 与编码 Agent**：通过 `llm-agents.nix` 提供 Claude Code、Codex（支持可选代理包装）、T3 Code 与 Antigravity CLI。
-- **Linux 桌面（Wayland）**：Niri（`niri-flake`）、greetd（可选 SDDM）、Waybar、Walker、Alacritty、mako + avizo、swaylock（可选 swayidle）、kanshi、fcitx5、Thunar、Stylix、Sunshine，以及自定义包（`satty-shot`、`xwechat`、`codex-desktop-app`、`assets`）。
+- **AI 与编码 Agent**：通过 `llm-agents.nix` 提供 Claude Code、Codex（支持可选代理包装）、ChatGPT/Codex 桌面端、T3 Code 与 Antigravity CLI。
+- **Linux 桌面（Wayland）**：Niri（`niri-flake`）、greetd（可选 SDDM）、Waybar、Walker、Alacritty、mako + avizo、swaylock（可选 swayidle）、kanshi、fcitx5、Thunar、Stylix、Sunshine，以及自定义包（`satty-shot`、`xwechat`、`assets`）。
 - **macOS 桌面**：nix-darwin、nix-homebrew（声明式 brew/cask）、macOS 系统偏好与 Dock 布局、iTerm2、Maccy、Stats、IntelliJ IDEA。
 
 ## 设计原则

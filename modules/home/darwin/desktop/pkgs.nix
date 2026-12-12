@@ -2,10 +2,10 @@
 {
   home.packages = with pkgs; [
     getopt
-    jetbrains.idea
+    intellij-idea
     maccy
     mas
     stats
-    unstable.betterdisplay
+    betterdisplay
   ];
 }

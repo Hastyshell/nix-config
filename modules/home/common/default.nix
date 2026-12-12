@@ -16,7 +16,7 @@
     ./node.nix
   ];
 
-  xresources.properties = lib.mkIf pkgs.stdenv.isLinux {
+  xresources.properties = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     "Xcursor.size" = 32;
     "Xft.dpi" = 192;
   };

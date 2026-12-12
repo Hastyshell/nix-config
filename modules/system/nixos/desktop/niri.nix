@@ -10,7 +10,12 @@
   imports = [ inputs.niri.nixosModules.niri ];
 
   config = lib.mkIf config.custom.linux.desktop.wm.niri.enable {
-    programs.niri.enable = true;
+    programs.niri = {
+      enable = true;
+      # niri-flake's overlay packages still assert removed libdisplay-info_0_2 on 26.11;
+      # use nixpkgs' niri package directly while keeping niri-flake's module & KDL settings.
+      package = pkgs.niri;
+    };
 
     environment.sessionVariables.NIXOS_OZONE_WL = "1";
 

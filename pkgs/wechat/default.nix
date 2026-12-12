@@ -1,59 +1,24 @@
 {
   lib,
-  appimageTools,
-  fetchurl,
+  buildFHSEnv,
   stdenvNoCC,
-  # makeWrapper,
-  ...
+  wechat,
 }:
 let
-  inherit (stdenvNoCC.hostPlatform) system;
-
   pname = "wechat";
-  meta = {
-    description = "Messaging and calling app";
-    homepage = "https://www.wechat.com/en/";
-    downloadPage = "https://linux.weixin.qq.com/en";
-    license = lib.licenses.unfree;
-    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+  inherit (wechat) version;
+in
+buildFHSEnv {
+  inherit pname version;
+  meta = wechat.meta // {
     maintainers = with lib.maintainers; [ hastyshell ];
-    mainProgram = "wechat";
     platforms = [
       "aarch64-linux"
       "x86_64-linux"
     ];
   };
 
-  sources = {
-    aarch64-linux = {
-      version = "4.1.1.14";
-      src = fetchurl {
-        url = "https://web.archive.org/web/20260311102559if_/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_arm64.AppImage";
-        hash = "sha256-YlWJxT62tXDaNwYVpsPMC5elFH8fsbI1HjTQn6ePiPo=";
-      };
-    };
-    x86_64-linux = {
-      version = "4.1.1.14";
-      src = fetchurl {
-        url = "https://web.archive.org/web/20260311102439if_/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.AppImage";
-        hash = "sha256-XxAvFnlljqurGPDgRr+DnuCKbdVvgXBPh02DLHY3Oz8=";
-      };
-    };
-  };
-
-  inherit (sources.${system} or (throw "Unsupported system: ${system}")) version src;
-
-  appimageContents = appimageTools.extract {
-    inherit pname version src;
-    postExtract = ''
-      patchelf --replace-needed libtiff.so.5 libtiff.so $out/opt/wechat/wechat
-    '';
-  };
-in
-appimageTools.wrapAppImage {
-  inherit pname version meta;
-
-  src = appimageContents;
+  runScript = lib.getExe wechat;
 
   extraInstallCommands = ''
     mv "$out/bin/${pname}" "$out/bin/.${pname}-bwrap"
@@ -63,25 +28,17 @@ appimageTools.wrapAppImage {
     EOF
     chmod +x "$out/bin/${pname}"
 
-    # wrapProgram $out/bin/${pname} \
-    #    --set GTK_IM_MODULE "fcitx" \
-    #    --set QT_IM_MODULE "fcitx" \
-    #    --set QT_QPA_PLATFORM "xcb"
-    #    --set QT_AUTO_SCREEN_SCALE_FACTOR 1.5
+    mkdir -p "$out/share/applications"
+    cp -r "${wechat}/share/icons" "$out/share/"
 
-    mkdir -p $out/share/icons/hicolor/256x256/apps
-    cp ${appimageContents}/wechat.png $out/share/icons/hicolor/256x256/apps/
-
-    mkdir -p $out/share/applications
-
-    cat > $out/share/applications/${pname}.desktop <<EOF
+    cat > "$out/share/applications/${pname}.desktop" <<EOF
     [Desktop Entry]
     Exec=${pname}
     Icon=wechat
     Name=wechat
     Terminal=false
     Type=Application
-    Version=4.1.1.14
+    Version=${version}
     EOF
   '';
 
@@ -107,9 +64,10 @@ appimageTools.wrapAppImage {
     "--bind \${WECHAT_HOME_DIR} \${HOME}"
     "--bind \${WECHAT_FILES_DIR} \${WECHAT_FILES_DIR}"
     "--chdir \${HOME}"
-    # wechat-universal only supports xcb
+    # wechat-universal only supports xcb reliably in this setup
     "--setenv QT_QPA_PLATFORM xcb"
-    # "--setenv QT_AUTO_SCREEN_SCALE_FACTOR 1"
+    # Prevent nixpkgs' wechat wrapper from defaulting QT_AUTO_SCREEN_SCALE_FACTOR=1
+    "--setenv QT_AUTO_SCREEN_SCALE_FACTOR 0"
     "--setenv QT_SCALE_FACTOR 1.25"
     # use fcitx as IME
     "--setenv QT_IM_MODULE fcitx"

@@ -5,10 +5,9 @@ in
 {
   assets = pkgs.callPackage ./assets { };
 }
-// lib.optionalAttrs stdenv.isLinux {
-  codex-desktop-app = pkgs.callPackage ./codex-desktop-app { };
+// lib.optionalAttrs stdenv.hostPlatform.isLinux {
   satty-shot = pkgs.callPackage ./satty-shot { };
   xwechat = pkgs.callPackage ./wechat { };
 }
-// lib.optionalAttrs stdenv.isDarwin {
+// lib.optionalAttrs stdenv.hostPlatform.isDarwin {
 }

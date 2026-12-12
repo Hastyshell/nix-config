@@ -25,7 +25,7 @@
       rclone
       rsync
       gh
-      unstable.tea
+      tea
 
       hunspell # Spell checker
       ffmpeg-full

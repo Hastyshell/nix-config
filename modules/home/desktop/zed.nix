@@ -15,7 +15,7 @@ in
 
   programs.zed-editor = {
     enable = true;
-    package = if pkgs.stdenv.isLinux then pkgs.zed-editor.fhs else pkgs.zed-editor;
+    package = if pkgs.stdenv.hostPlatform.isLinux then pkgs.zed-editor.fhs else pkgs.zed-editor;
     # Keep settings editable while trying Zed; Home Manager reapplies declared values.
     mutableUserSettings = true;
     mutableUserKeymaps = true;
@@ -39,9 +39,9 @@ in
       buffer_font_family = monoFont;
       buffer_font_size = 14;
       # Use native macOS fonts, or the Source fonts installed by the Linux font module.
-      ui_font_family = if pkgs.stdenv.isDarwin then ".SystemUIFont" else "Source Sans 3";
+      ui_font_family = if pkgs.stdenv.hostPlatform.isDarwin then ".SystemUIFont" else "Source Sans 3";
       ui_font_fallbacks =
-        if pkgs.stdenv.isDarwin then
+        if pkgs.stdenv.hostPlatform.isDarwin then
           [
             "PingFang SC"
             "Hiragino Sans GB"

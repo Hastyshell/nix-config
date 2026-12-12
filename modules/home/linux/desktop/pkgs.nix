@@ -12,7 +12,7 @@
     wl-clipboard
     localsend
 
-    mypkgs.codex-desktop-app
+    chatgpt
     mypkgs.xwechat
     mypkgs.satty-shot
     feishu

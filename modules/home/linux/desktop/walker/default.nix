@@ -23,7 +23,7 @@
 
     programs.walker = {
       enable = true;
-      package = pkgs.unstable.walker;
+      package = pkgs.walker;
       runAsService = true; # Note: this option isn't supported in the NixOS module only in the home-manager module
       config = {
         theme = "tokyo-night";

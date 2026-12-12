@@ -9,7 +9,7 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
+    # `jack.enable` is deprecated in NixOS 26.11; use `pw-jack` from `pkgs.pipewire.jack` if needed.
 
     #Airplay
     # opens UDP ports 6001-6002

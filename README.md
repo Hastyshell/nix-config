@@ -2,7 +2,7 @@
 
 English | [简体中文](./README.zh-CN.md)
 
-Personal Nix flake (`flake-parts`, 26.05) managing NixOS Wayland desktops, macOS hosts via `nix-darwin`, and standalone Home Manager Linux dev servers across `x86_64-linux`, `aarch64-linux`, and `aarch64-darwin`.
+Personal Nix flake (`flake-parts`, 26.11) managing NixOS Wayland desktops, macOS hosts via `nix-darwin`, and standalone Home Manager Linux dev servers across `x86_64-linux`, `aarch64-linux`, and `aarch64-darwin`.
 
 ## Screenshots
 
@@ -27,8 +27,8 @@ Personal Nix flake (`flake-parts`, 26.05) managing NixOS Wayland desktops, macOS
 - **Editors**:
   - **Neovim** — pulls external config from [Hastyshell/diy.nvim](https://github.com/Hastyshell/diy.nvim) (`inputs.nvim-config`) with pre-wrapped LSP, formatter, and linter tooling (`nixd`, `lua-language-server`, `stylua`, `nixfmt`, `statix`, `deadnix`, `shellcheck`, `shfmt`, etc.).
   - **Zed** — desktop hosts; Vim mode with `diy.nvim`-aligned keybindings, Catppuccin Mocha, `nixd`/`rust-analyzer`/`clangd`, direnv integration, and Codex ACP.
-- **AI & Coding Agents**: Claude Code, Codex (with optional proxy wrapper), T3 Code, and Antigravity CLI via `llm-agents.nix`.
-- **Linux Desktop (Wayland)**: Niri (`niri-flake`), greetd (optional SDDM), Waybar, Walker, Alacritty, mako + avizo, swaylock (optional swayidle), kanshi, fcitx5, Thunar, Stylix, Sunshine, plus custom packages (`satty-shot`, `xwechat`, `codex-desktop-app`, `assets`).
+- **AI & Coding Agents**: Claude Code, Codex (with optional proxy wrapper), ChatGPT/Codex Desktop, T3 Code, and Antigravity CLI via `llm-agents.nix`.
+- **Linux Desktop (Wayland)**: Niri (`niri-flake`), greetd (optional SDDM), Waybar, Walker, Alacritty, mako + avizo, swaylock (optional swayidle), kanshi, fcitx5, Thunar, Stylix, Sunshine, plus custom packages (`satty-shot`, `xwechat`, `assets`).
 - **macOS Desktop**: nix-darwin, nix-homebrew (declarative brews/casks), macOS system defaults & Dock layout, iTerm2, Maccy, Stats, IntelliJ IDEA.
 
 ## Design Principles
