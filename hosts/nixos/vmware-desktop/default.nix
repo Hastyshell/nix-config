@@ -15,15 +15,20 @@
     self.customOptions
     ./home.nix
     self.homeModules.default
+    self.homeModules.linux.cli
     self.homeModules.desktop
     self.homeModules.linux.desktop
   ];
   globalOptions.custom = {
-    linux.desktop.niri.enable = true;
-    linux.desktop.walker.enable = true;
-    nixos.desktop.displayManager = "greetd";
-    linux.desktop.thunar.enable = true;
-    # linux.desktop.swayidle.enable = true;
-    nixos.desktop.remoteDesktop.sunshine.enable = true;
+    nixos = {
+      desktop.displayManager = "greetd";
+      desktop.remoteDesktop.sunshine.enable = true;
+    };
+    linux.desktop = {
+      niri.enable = true;
+      walker.enable = true;
+      thunar.enable = true;
+      # swayidle.enable = true;
+    };
   };
 }
