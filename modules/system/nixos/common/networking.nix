@@ -1,9 +1,4 @@
-{
-  lib,
-  pkgs,
-  inputs,
-  ...
-}:
+{ pkgs, ... }:
 {
   networking = {
     networkmanager.enable = true;
@@ -44,14 +39,9 @@
   #
   # =============================================================
 
-  # make the tailscale command usable to users
-  environment.systemPackages = [ pkgs.tailscale ];
-
   # enable the tailscale service
   services.tailscale = {
     enable = true;
-    port = 41641;
-    interfaceName = "tailscale0";
     # allow the Tailscale UDP port through the firewall
     openFirewall = true;
 

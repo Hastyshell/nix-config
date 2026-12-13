@@ -5,9 +5,7 @@
       "nix-command"
       "flakes"
     ];
-    auto-optimise-store = true;
 
-    # substituers that will be considered before the official ones(https://cache.nixos.org)
     substituters = [
       # cache mirror located in China
       # status: https://mirrors.ustc.edu.cn/status/
@@ -32,11 +30,4 @@
     builders-use-substitutes = true;
   };
 
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    randomizedDelaySec = "14m";
-    # Keep the last 5 generations
-    options = "--delete-older-than 7d";
-  };
 }

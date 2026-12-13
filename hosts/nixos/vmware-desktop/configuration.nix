@@ -30,17 +30,7 @@
   networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
   virtualisation.vmware.guest.enable = true;
-  environment.systemPackages = [ pkgs.open-vm-tools ];
   services.xserver.videoDrivers = [ "vmware" ];
-
-  # Set your time zone.
-  time.timeZone = "Asia/Shanghai";
-
-  # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "us";
-    variant = "";
-  };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.hastyshell = {
