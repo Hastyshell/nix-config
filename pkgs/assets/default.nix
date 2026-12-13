@@ -1,5 +1,5 @@
 { lib, stdenv, ... }:
-stdenv.mkDerivation (finalAttrs: {
+stdenv.mkDerivation {
   pname = "assets";
   version = "1.0";
 
@@ -20,4 +20,4 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Assets for this nix-config";
     license = lib.licenses.mit;
   };
-})
+}

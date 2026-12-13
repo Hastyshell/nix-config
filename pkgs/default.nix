@@ -9,5 +9,3 @@ in
   satty-shot = pkgs.callPackage ./satty-shot { };
   xwechat = pkgs.callPackage ./wechat { };
 }
-// lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-}

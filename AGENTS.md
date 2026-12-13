@@ -22,7 +22,7 @@ modules/
       common/      #     Base NixOS config (included in nixosModules.default)
       desktop/     #     Desktop system config (nixosModules.desktop)
 options/           # Centralized custom option declarations (options/default.nix)
-overlays/          # Nixpkgs overlays (unstable, niri, NUR)
+overlays/          # Nixpkgs overlays (llm-agents, mypkgs, package overrides)
 pkgs/              # Custom package derivations (internal pkgs.mypkgs.*, flat flake packages.* outputs)
 ```
 
