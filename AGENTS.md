@@ -15,7 +15,6 @@ modules/
   home/            # Home Manager modules
     common/        #   Cross-platform CLI/shell tools (included in homeModules.default)
     linux/         #   Linux-specific HM modules
-      cli.nix      #     Optional user tools (homeModules.linux.cli)
       desktop/     #     Desktop environment (homeModules.linux.desktop)
     darwin/        #   macOS-specific HM modules
   system/          # NixOS / system modules

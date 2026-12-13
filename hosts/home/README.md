@@ -15,7 +15,6 @@ Use this for an existing Linux account outside NixOS. Run the commands from the 
   system = "x86_64-linux";
   homeModules = [
     self.homeModules.default
-    self.homeModules.linux.cli
   ];
 }
 ```
@@ -31,4 +30,4 @@ nix build .#homeConfigurations.lab-dev.activationPackage
 
 Run `./result/activate` on the target account when ready to apply the changes.
 
-`self.homeModules.linux.cli` imports an optional module that adds six tools to `home.packages`. Omit that entry to skip them. For machine-specific settings, add `./home.nix` to the list or use an inline module as in [hasty-dev-server](./hasty-dev-server/default.nix). The [Coder workspace guide](./hasty-earningd/README.md) covers persistent storage and recovery.
+For machine-specific settings, add `./home.nix` to `homeModules` or use an inline module as in [hasty-dev-server](./hasty-dev-server/default.nix). The [Coder workspace guide](./hasty-earningd/README.md) covers persistent storage and recovery.

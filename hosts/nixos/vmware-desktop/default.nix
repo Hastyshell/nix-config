@@ -15,7 +15,6 @@
     self.customOptions
     ./home.nix
     self.homeModules.default
-    self.homeModules.linux.cli
     self.homeModules.desktop
     self.homeModules.linux.desktop
   ];
