@@ -17,43 +17,40 @@ let
       homeModules,
       globalOptions,
     }:
-    {
-      name = hostname;
-      value = inputs.nix-darwin.lib.darwinSystem {
-        inherit system;
-        specialArgs = { inherit inputs; };
-        modules = modules ++ [
-          globalOptions
-          inputs.home-manager.darwinModules.home-manager
-          {
-            nixpkgs.hostPlatform = system;
-            nixpkgs.pkgs = withSystem system ({ pkgs, ... }: pkgs);
-            nix.settings.trusted-users = [ username ];
+    inputs.nix-darwin.lib.darwinSystem {
+      inherit system;
+      specialArgs = { inherit inputs; };
+      modules = modules ++ [
+        globalOptions
+        inputs.home-manager.darwinModules.home-manager
+        {
+          nixpkgs.hostPlatform = system;
+          nixpkgs.pkgs = withSystem system ({ pkgs, ... }: pkgs);
+          nix.settings.trusted-users = [ username ];
 
-            networking.hostName = hostname;
-            networking.localHostName = hostname;
-            system.primaryUser = username;
-            system.stateVersion = 6;
-            users.users.${username}.home = homeDirectory;
+          networking.hostName = hostname;
+          networking.localHostName = hostname;
+          system.primaryUser = username;
+          system.stateVersion = 6;
+          users.users.${username}.home = homeDirectory;
 
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              backupFileExtension = "bak";
-              extraSpecialArgs = { inherit inputs; };
-              users.${username} = {
-                imports = homeModules ++ [ globalOptions ];
-                home.stateVersion = "25.11";
-                targets.darwin.copyApps.enable = true;
-                programs.git.settings.user = {
-                  name = fullName;
-                  inherit email;
-                };
+          home-manager = {
+            useGlobalPkgs = true;
+            useUserPackages = true;
+            backupFileExtension = "bak";
+            extraSpecialArgs = { inherit inputs; };
+            users.${username} = {
+              imports = homeModules ++ [ globalOptions ];
+              home.stateVersion = "25.11";
+              targets.darwin.copyApps.enable = true;
+              programs.git.settings.user = {
+                name = fullName;
+                inherit email;
               };
             };
-          }
-        ];
-      };
+          };
+        }
+      ];
     };
 
   hosts = [
@@ -63,5 +60,10 @@ let
   ];
 in
 {
-  flake.darwinConfigurations = builtins.listToAttrs (map mkHost hosts);
+  flake.darwinConfigurations = builtins.listToAttrs (
+    map (host: {
+      name = host.hostname;
+      value = mkHost host;
+    }) hosts
+  );
 }
