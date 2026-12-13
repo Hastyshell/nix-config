@@ -88,7 +88,12 @@
         {
           _module.args.pkgs = import nixpkgs {
             inherit system;
-            overlays = import ./overlays { inherit inputs; };
+            overlays = [
+              (import ./overlays { inherit inputs; })
+              (final: _prev: {
+                mypkgs = import ./pkgs { pkgs = final; };
+              })
+            ];
             config = {
               allowUnfree = true;
               allowBroken = true;

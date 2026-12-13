@@ -28,6 +28,8 @@ pkgs/              # Custom package derivations (internal pkgs.mypkgs.*, flat fl
 
 ## Conventions
 
+- Keep imports inside the current directory tree. Compose sibling modules at their common parent. Do not use `../` imports.
+- Declare identities, home directories and module selections in each host record. Keep desktop features opt-in.
 - If a module depends on companion files (TOML, CSS, scripts, templates, etc.), put it in its own directory with `default.nix` and colocate those files there.
 
 ## Skills
