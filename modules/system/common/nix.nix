@@ -5,6 +5,7 @@
       "nix-command"
       "flakes"
     ];
+    auto-optimise-store = true;
 
     substituters = [
       # cache mirror located in China
