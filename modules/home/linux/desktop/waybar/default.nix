@@ -1,13 +1,13 @@
 {
   lib,
   config,
-  pkgs,
   ...
 }:
 {
-  config = lib.mkIf config.custom.linux.desktop.bar.waybar.enable {
+  config = lib.mkIf config.custom.linux.desktop.waybar.enable {
     programs.waybar = {
       enable = true;
+      systemd.enable = true;
       style = ./style.css;
       settings = {
         default = {

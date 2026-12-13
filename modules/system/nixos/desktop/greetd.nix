@@ -5,7 +5,7 @@
   ...
 }:
 {
-  config = lib.mkIf config.custom.nixos.desktop.displayManager.greetd.enable {
+  config = lib.mkIf (config.custom.nixos.desktop.displayManager == "greetd") {
     services.greetd = {
       enable = true;
       settings = {

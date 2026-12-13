@@ -5,54 +5,37 @@
   ...
 }:
 let
-  systemStateVersion = 6;
-  homeStateVersion = "25.11";
-
   mkHost =
     {
       hostname,
-      username,
-      fullName,
-      email,
+      username ? "hastyshell",
+      fullName ? "Hastyshell",
+      email ? "tangsiyang2001@gmail.com",
       system ? "aarch64-darwin",
-      modules,
-      homeModules,
-      globalOptions ? { },
-      ...
+      modules ? [ ],
+      homeModules ? [ ],
     }:
+    let
+      homeDirectory = "/Users/${username}";
+    in
     {
-      ${hostname} = inputs.nix-darwin.lib.darwinSystem {
+      name = hostname;
+      value = inputs.nix-darwin.lib.darwinSystem {
         inherit system;
         specialArgs = { inherit inputs; };
-
         modules = modules ++ [
-          globalOptions
-
-          (
-            { ... }:
-            {
-              nixpkgs.hostPlatform = system;
-              nixpkgs.pkgs = withSystem system ({ pkgs, ... }: pkgs);
-            }
-          )
-
+          self.darwinModules.default
           inputs.home-manager.darwinModules.home-manager
-
           {
-            nix.settings.trusted-users = [
-              "root"
-              username
-            ];
+            nixpkgs.hostPlatform = system;
+            nixpkgs.pkgs = withSystem system ({ pkgs, ... }: pkgs);
+            nix.settings.trusted-users = [ username ];
 
             networking.hostName = hostname;
             networking.localHostName = hostname;
-
-            system = {
-              primaryUser = username;
-              stateVersion = systemStateVersion;
-            };
-
-            users.users.${username}.home = "/Users/${username}";
+            system.primaryUser = username;
+            system.stateVersion = 6;
+            users.users.${username}.home = homeDirectory;
 
             home-manager = {
               useGlobalPkgs = true;
@@ -60,16 +43,16 @@ let
               backupFileExtension = "bak";
               extraSpecialArgs = { inherit inputs; };
               users.${username} = {
-                imports = homeModules ++ [ globalOptions ];
-
+                imports = homeModules ++ [
+                  self.homeModules.default
+                  self.homeModules.desktop
+                  self.homeModules.darwin.desktop
+                ];
                 targets.darwin.copyApps.enable = true;
-
                 home = {
-                  inherit username;
-                  stateVersion = homeStateVersion;
-                  homeDirectory = "/Users/${username}";
+                  inherit username homeDirectory;
+                  stateVersion = "25.11";
                 };
-
                 programs.git.settings.user = {
                   name = fullName;
                   inherit email;
@@ -80,13 +63,11 @@ let
         ];
       };
     };
-
-  hosts = [
-    (import ./hasty-homeserver { inherit self; })
-    (import ./hasty-mba { inherit self; })
-    (import ./hasty-worker { inherit self; })
-  ];
 in
 {
-  flake.darwinConfigurations = builtins.foldl' (x: y: x // y) { } (map mkHost hosts);
+  flake.darwinConfigurations = builtins.listToAttrs [
+    (mkHost (import ./hasty-homeserver))
+    (mkHost (import ./hasty-mba))
+    (mkHost (import ./hasty-worker))
+  ];
 }

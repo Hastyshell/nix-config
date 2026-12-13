@@ -2,15 +2,13 @@
   lib,
   config,
   pkgs,
-  inputs,
   ...
 }:
 let
   wallpapers = "${pkgs.mypkgs.assets}/share/wallpapers";
 in
 {
-
-  config = lib.mkIf config.custom.linux.desktop.wm.niri.enable {
+  config = lib.mkIf config.custom.linux.desktop.niri.enable {
     home.packages = with pkgs; [
       # Niri v25.08 will create X11 sockets on disk, export $DISPLAY, and spawn `xwayland-satellite` on-demand when an X11 client connects
       xwayland-satellite
@@ -64,19 +62,10 @@ in
 
       spawn-at-startup = [
         {
-          sh = "kanshi";
-        }
-        {
           sh = "awww-daemon -n awww-background & awww img -n awww-background --transition-type center ${wallpapers}/lakeside-sunset-pink.png";
         }
         {
           sh = "awww-daemon -n awww-backdrop & awww img -n awww-backdrop --transition-type center ${wallpapers}/lakeside-sunset-dark.png";
-        }
-        {
-          sh = "waybar";
-        }
-        {
-          sh = "avizo-service";
         }
         {
           sh = "xrdb -merge $HOME/.Xresources";
@@ -89,7 +78,7 @@ in
           action = spawn "alacritty";
           hotkey-overlay.title = "Open a Terminal: alacritty";
         };
-        "Mod+D" = {
+        "Mod+D" = lib.mkIf config.custom.linux.desktop.walker.enable {
           action = spawn "walker";
           hotkey-overlay.title = "Run an Application: walker";
         };
@@ -97,15 +86,15 @@ in
           action = spawn "google-chrome-stable";
           hotkey-overlay.title = "Open browser: chrome";
         };
-        "Mod+Shift+B" = {
+        "Mod+Shift+B" = lib.mkIf config.custom.linux.desktop.waybar.enable {
           action = spawn-sh "pkill -USR1 waybar";
           hotkey-overlay.title = "Toggle bar";
         };
-        "Mod+slash" = {
+        "Mod+slash" = lib.mkIf config.custom.linux.desktop.thunar.enable {
           action = spawn-sh "thunar ~/.xdg";
           hotkey-overlay.title = "Open file manager: thunar";
         };
-        "Mod+semicolon" = {
+        "Mod+semicolon" = lib.mkIf config.custom.linux.desktop.walker.enable {
           action = spawn-sh "walker -m clipboard";
           hotkey-overlay.title = "Show clipboard";
         };

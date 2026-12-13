@@ -27,7 +27,7 @@
 - **编辑器**：
   - **Neovim** — 直接引入外部配置 [Hastyshell/diy.nvim](https://github.com/Hastyshell/diy.nvim)（`inputs.nvim-config`），并预装常用 LSP、formatter 与 linter（`nixd`、`lua-language-server`、`stylua`、`nixfmt`、`statix`、`deadnix`、`shellcheck`、`shfmt` 等）。
   - **Zed** — 桌面主机启用；Vim 模式并对齐 `diy.nvim` 键位，Catppuccin Mocha 主题，集成 `nixd`/`rust-analyzer`/`clangd`、direnv 与 Codex ACP。
-- **AI 与编码 Agent**：通过 `llm-agents.nix` 提供 Claude Code、Codex（支持可选代理包装）、ChatGPT/Codex 桌面端、T3 Code 与 Antigravity CLI。
+- **AI 与编码 Agent**：通过 `llm-agents.nix` 提供 Claude Code、Codex、ChatGPT/Codex 桌面端、T3 Code 与 Antigravity CLI。
 - **Linux 桌面（Wayland）**：Niri（`niri-flake`）、greetd（可选 SDDM）、Waybar、Walker、Alacritty、mako + avizo、swaylock（可选 swayidle）、kanshi、fcitx5、Thunar、Stylix、Sunshine，以及自定义包（`satty-shot`、`xwechat`、`assets`）。
 - **macOS 桌面**：nix-darwin、nix-homebrew（声明式 brew/cask）、macOS 系统偏好与 Dock 布局、iTerm2、Maccy、Stats、IntelliJ IDEA。
 
@@ -51,7 +51,7 @@
 │   ├── system/        # 通用、NixOS 与 nix-darwin 系统模块
 │   └── home/          # 通用 CLI、跨平台桌面、Linux 桌面与 Darwin 桌面模块
 ├── options/           # 自定义功能开关（options/default.nix）
-├── overlays/          # nixpkgs overlays（unstable、llm-agents、niri、NUR）
+├── overlays/          # nixpkgs overlays（llm-agents、mypkgs、包覆盖）
 └── pkgs/              # 自定义包（内部 pkgs.mypkgs.*，外部扁平暴露为 packages.*）
 ```
 
@@ -60,6 +60,15 @@
 以下命令均在仓库根目录执行。
 
 ### NixOS
+
+在 `hosts/nixos/<hostname>/default.nix` 中覆盖桌面默认值。例如，在主机配置中加入以下两项即可将默认的 greetd 换成 SDDM，并启用 Waybar。
+
+```nix
+globalOptions.custom = {
+  nixos.desktop.displayManager = "sddm";
+  linux.desktop.waybar.enable = true;
+};
+```
 
 ```bash
 # 首次切换（尚未安装 nh 时）

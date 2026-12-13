@@ -1,13 +1,8 @@
-{ self, ... }:
 {
   hostname = "hasty-dev-server";
-  username = "hastyshell";
   homeDirectory = "/mnt/data/hastyshell";
-  fullName = "Hastyshell";
-  email = "tangsiyang2001@gmail";
-  system = "x86_64-linux";
+  email = "tangsiyang2001@gmail.com";
   homeModules = [
-    self.homeModules.default
     {
       programs.zsh.envExtra = ''
         if [ -e "$HOME/.nix-profile/etc/profile.d/nix.sh" ]; then

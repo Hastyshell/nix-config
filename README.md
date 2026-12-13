@@ -27,7 +27,7 @@ Personal Nix flake (`flake-parts`, 26.11) managing NixOS Wayland desktops, macOS
 - **Editors**:
   - **Neovim** — pulls external config from [Hastyshell/diy.nvim](https://github.com/Hastyshell/diy.nvim) (`inputs.nvim-config`) with pre-wrapped LSP, formatter, and linter tooling (`nixd`, `lua-language-server`, `stylua`, `nixfmt`, `statix`, `deadnix`, `shellcheck`, `shfmt`, etc.).
   - **Zed** — desktop hosts; Vim mode with `diy.nvim`-aligned keybindings, Catppuccin Mocha, `nixd`/`rust-analyzer`/`clangd`, direnv integration, and Codex ACP.
-- **AI & Coding Agents**: Claude Code, Codex (with optional proxy wrapper), ChatGPT/Codex Desktop, T3 Code, and Antigravity CLI via `llm-agents.nix`.
+- **AI & Coding Agents**: Claude Code, Codex, ChatGPT/Codex Desktop, T3 Code, and Antigravity CLI via `llm-agents.nix`.
 - **Linux Desktop (Wayland)**: Niri (`niri-flake`), greetd (optional SDDM), Waybar, Walker, Alacritty, mako + avizo, swaylock (optional swayidle), kanshi, fcitx5, Thunar, Stylix, Sunshine, plus custom packages (`satty-shot`, `xwechat`, `assets`).
 - **macOS Desktop**: nix-darwin, nix-homebrew (declarative brews/casks), macOS system defaults & Dock layout, iTerm2, Maccy, Stats, IntelliJ IDEA.
 
@@ -51,7 +51,7 @@ Personal Nix flake (`flake-parts`, 26.11) managing NixOS Wayland desktops, macOS
 │   ├── system/        # Shared, NixOS, and nix-darwin system modules
 │   └── home/          # Shared CLI, cross-platform desktop, Linux desktop, and Darwin desktop modules
 ├── options/           # Custom feature flags (options/default.nix)
-├── overlays/          # Nixpkgs overlays (unstable, llm-agents, niri, NUR)
+├── overlays/          # Nixpkgs overlays (llm-agents, mypkgs, package overrides)
 └── pkgs/              # Custom derivations (internal pkgs.mypkgs.*, external packages.*)
 ```
 
@@ -60,6 +60,15 @@ Personal Nix flake (`flake-parts`, 26.11) managing NixOS Wayland desktops, macOS
 Run commands from the repository root.
 
 ### NixOS
+
+Set per-host overrides in `hosts/nixos/<hostname>/default.nix`. For example, to select SDDM instead of the default greetd and enable Waybar, add these settings to the host record.
+
+```nix
+globalOptions.custom = {
+  nixos.desktop.displayManager = "sddm";
+  linux.desktop.waybar.enable = true;
+};
+```
 
 ```bash
 # First switch (before nh is installed)

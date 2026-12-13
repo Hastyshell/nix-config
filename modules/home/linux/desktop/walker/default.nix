@@ -9,7 +9,7 @@
 
   imports = [ inputs.walker.homeManagerModules.default ];
 
-  config = lib.mkIf config.custom.linux.desktop.launcher.walker.enable {
+  config = lib.mkIf config.custom.linux.desktop.walker.enable {
     nix.settings = {
       extra-substituters = [
         "https://walker.cachix.org"

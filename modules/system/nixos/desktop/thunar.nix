@@ -5,7 +5,7 @@
   ...
 }:
 {
-  config = lib.mkIf config.custom.linux.desktop.fileManager.thunar.enable {
+  config = lib.mkIf config.custom.linux.desktop.thunar.enable {
     programs.thunar = {
       enable = true;
       plugins = with pkgs; [

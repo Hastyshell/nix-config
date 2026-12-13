@@ -9,7 +9,7 @@
 
   imports = [ inputs.niri.nixosModules.niri ];
 
-  config = lib.mkIf config.custom.linux.desktop.wm.niri.enable {
+  config = lib.mkIf config.custom.linux.desktop.niri.enable {
     programs.niri = {
       enable = true;
       # niri-flake's overlay packages still assert removed libdisplay-info_0_2 on 26.11;

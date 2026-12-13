@@ -9,21 +9,25 @@ let
   mkHome =
     {
       hostname,
-      username,
-      homeDirectory,
-      fullName,
+      username ? "hastyshell",
+      homeDirectory ? "/home/${username}",
+      fullName ? "Hastyshell",
       email,
       system ? "x86_64-linux",
       homeModules,
-      ...
     }:
     {
-      ${hostname} = withSystem system (
+      name = hostname;
+      value = withSystem system (
         { pkgs, ... }:
         inputs.home-manager.lib.homeManagerConfiguration {
           inherit pkgs;
           extraSpecialArgs = { inherit inputs; };
-          modules = homeModules ++ [
+          modules = [
+            self.homeModules.default
+          ]
+          ++ homeModules
+          ++ [
             {
               home = {
                 inherit username homeDirectory stateVersion;
@@ -37,11 +41,10 @@ let
         }
       );
     };
-  homes = [
-    (import ./hasty-earningd { inherit self; })
-    (import ./hasty-dev-server { inherit self; })
-  ];
 in
 {
-  flake.homeConfigurations = builtins.foldl' (x: y: x // y) { } (map mkHome homes);
+  flake.homeConfigurations = builtins.listToAttrs [
+    (mkHome (import ./hasty-earningd))
+    (mkHome (import ./hasty-dev-server))
+  ];
 }

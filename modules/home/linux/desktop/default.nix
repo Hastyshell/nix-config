@@ -34,7 +34,4 @@
 
   # display volumes and brightness
   services.avizo.enable = true;
-
-  # https://wiki.archlinux.org/title/Kanshi
-  services.kanshi.enable = true;
 }
