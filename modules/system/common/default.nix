@@ -6,12 +6,11 @@ in
 {
   imports = [
     ./nix.nix
-    ./font.nix
     ./pkgs.nix
   ];
 
+  programs.zsh.enable = true;
+
   environment.variables.EDITOR = vimCmd;
-  environment.shellAliases = {
-    vim = vimCmd;
-  };
+  environment.shellAliases.vim = vimCmd;
 }

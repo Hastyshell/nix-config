@@ -24,8 +24,6 @@
 
   boot.kernelModules = [ "vfio-pci" ];
 
-  services.flatpak.enable = true;
-
   environment.systemPackages = with pkgs; [
     # This script is used to install the arm translation layer for waydroid
     # so that we can install arm apks on x86_64 waydroid

@@ -4,7 +4,7 @@
   username = "hastyshell";
   homeDirectory = "/mnt/data/hastyshell";
   fullName = "Hastyshell";
-  email = "tangsiyang2001@gmail";
+  email = "tangsiyang2001@gmail.com";
   system = "x86_64-linux";
   homeModules = [
     self.homeModules.default

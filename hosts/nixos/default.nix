@@ -6,74 +6,51 @@
 }:
 let
   stateVersion = "25.11";
+
   mkHost =
     {
       hostname,
       username,
+      homeDirectory,
       fullName,
       email,
       modules,
       homeModules,
       globalOptions,
-      ...
     }:
-    {
-      ${hostname} = inputs.nixpkgs.lib.nixosSystem {
-        specialArgs = {
-          inherit inputs;
-        };
-
-        modules = modules ++ [
-          globalOptions
-
-          # since https://github.com/nixos/nixpkgs/issues/454884
-          # could not enable read only currently
-          # inputs.nixpkgs.nixosModules.readOnlyPkgs
-          (
-            { config, ... }:
-            {
-              # Use the configured pkgs from perSystem
-              nixpkgs.pkgs = withSystem config.nixpkgs.hostPlatform.system (
-                { pkgs, ... }: # perSystem module arguments
-                pkgs
-              );
-            }
-          )
-
-          inputs.home-manager.nixosModules.home-manager
-
+    inputs.nixpkgs.lib.nixosSystem {
+      specialArgs = { inherit inputs; };
+      modules = modules ++ [
+        globalOptions
+        inputs.home-manager.nixosModules.home-manager
+        # https://github.com/nixos/nixpkgs/issues/454884 prevents using readOnlyPkgs.
+        (
+          { config, ... }:
           {
-            nix.settings.trusted-users = [
-              "root"
-              username
-            ];
+            nixpkgs.pkgs = withSystem config.nixpkgs.hostPlatform.system ({ pkgs, ... }: pkgs);
+          }
+        )
+        {
+          nix.settings.trusted-users = [ username ];
+          users.users.${username}.home = homeDirectory;
+          system.stateVersion = stateVersion;
+          networking.hostName = hostname;
 
-            system.stateVersion = stateVersion;
-            networking.hostName = hostname;
-
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              extraSpecialArgs = { inherit inputs; };
-              users.${username} = {
-                imports = homeModules ++ [ globalOptions ];
-
-                home = {
-                  inherit username;
-                  inherit stateVersion;
-                  homeDirectory = "/home/${username}";
-                };
-
-                programs.git.settings.user = {
-                  name = fullName;
-                  email = email;
-                };
+          home-manager = {
+            useGlobalPkgs = true;
+            useUserPackages = true;
+            extraSpecialArgs = { inherit inputs; };
+            users.${username} = {
+              imports = homeModules ++ [ globalOptions ];
+              home.stateVersion = stateVersion;
+              programs.git.settings.user = {
+                name = fullName;
+                inherit email;
               };
             };
-          }
-
-        ];
-      };
+          };
+        }
+      ];
     };
 
   hosts = [
@@ -82,5 +59,10 @@ let
   ];
 in
 {
-  flake.nixosConfigurations = builtins.foldl' (x: y: x // y) { } (map mkHost hosts);
+  flake.nixosConfigurations = builtins.listToAttrs (
+    map (host: {
+      name = host.hostname;
+      value = mkHost host;
+    }) hosts
+  );
 }

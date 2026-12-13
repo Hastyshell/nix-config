@@ -32,13 +32,13 @@
     # };
   };
 
-  boot.kernelModules = [ "kvm-amd" ];
   boot.extraModprobeConfig = "options kvm_amd nested=1"; # for amd cpu
   boot.kernelParams = [
     "video=3840x2160"
     "usbcore.autosuspend=-1"
   ];
 
+  time.timeZone = "Asia/Shanghai";
   networking.networkmanager.enable = true;
 
   # Configure network proxy if necessary
@@ -46,9 +46,6 @@
   networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
   virtualisation.vmware.guest.enable = true;
-
-  # Set your time zone.
-  time.timeZone = "Asia/Shanghai";
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.hastyshell = {

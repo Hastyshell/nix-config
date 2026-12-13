@@ -2,8 +2,10 @@
 {
   hostname = "hasty-homeserver";
   username = "hastyshell";
+  homeDirectory = "/Users/hastyshell";
   fullName = "Hastyshell";
   email = "tangsiyang2001@gmail.com";
+  system = "aarch64-darwin";
 
   modules = [
     self.customOptions

@@ -37,6 +37,13 @@
       just
       tree
 
+      duf
+      ncdu
+      doggo
+      ipcalc
+      tealdeer
+      hyperfine
+
       pandoc
     ]
     ++ [

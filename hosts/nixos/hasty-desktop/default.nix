@@ -2,6 +2,7 @@
 {
   hostname = "hasty-desktop";
   username = "hastyshell";
+  homeDirectory = "/home/hastyshell";
   fullName = "Hastyshell";
   email = "tangsiyang2001@foxmail.com";
   modules = [
@@ -17,15 +18,19 @@
     self.homeModules.desktop
     self.homeModules.linux.desktop
   ];
-  globalOptions = {
-    custom.nixos.secureBoot.lanzaboote.enable = true;
-    custom.linux.desktop.wm.niri.enable = true;
-    custom.linux.desktop.launcher.walker.enable = true;
-    custom.nixos.desktop.displayManager.greetd.enable = true;
-    custom.linux.desktop.fileManager.thunar.enable = true;
-    # custom.linux.desktop.swayidle.enable = true;
-    custom.nixos.desktop.remoteDesktop.sunshine.enable = true;
-    custom.nixos.graphics.nvidia.enable = true;
-    custom.linux.desktop.bar.waybar.enable = true;
+  globalOptions.custom = {
+    nixos = {
+      secureBoot.lanzaboote.enable = true;
+      graphics.nvidia.enable = true;
+      desktop.displayManager = "greetd";
+      desktop.remoteDesktop.sunshine.enable = true;
+    };
+    linux.desktop = {
+      niri.enable = true;
+      walker.enable = true;
+      thunar.enable = true;
+      waybar.enable = true;
+      # swayidle.enable = true;
+    };
   };
 }

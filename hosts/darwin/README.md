@@ -8,6 +8,19 @@ This directory defines macOS hosts managed with `nix-darwin`, Home Manager, and 
 
 All commands below assume you are at the repository root. Replace `hasty-mba` with `hasty-homeserver` or `hasty-worker` when targeting another macOS machine.
 
+## Add a Mac
+
+1. Create `hosts/darwin/lab-mac/` using [hasty-mba](./hasty-mba/default.nix) as a starting point. Set `hostname = "lab-mac";`, the existing macOS account's `username` and `homeDirectory`, and the Git `fullName` and `email`. This flake targets Apple Silicon (`aarch64-darwin`).
+2. Configure the time zone and machine-specific Homebrew casks in `configuration.nix`. Put personal app settings in `home.nix`, or use `{ }` if there are none. Review the selected `modules` and `homeModules`. Leave `globalOptions = { };` unless a setting belongs to both.
+3. Add `(import ./lab-mac { inherit self; })` to `hosts` in [default.nix](./default.nix). Track the new files and evaluate the system.
+
+```sh
+git add hosts/darwin/lab-mac hosts/darwin/default.nix
+nix eval --raw .#darwinConfigurations.lab-mac.system.drvPath
+```
+
+Use `lab-mac` in the deployment commands below. Review your installed casks before switching because Homebrew activation uninstalls unmanaged entries.
+
 ## First Deployment
 
 Use this repository's `.#darwin-rebuild` output (do not run `sudo nix run github:nix-darwin/...` directly):

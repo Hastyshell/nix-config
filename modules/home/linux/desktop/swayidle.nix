@@ -10,17 +10,16 @@
       let
         # Lock command
         lock = "${config.programs.swaylock.package}/bin/swaylock -f";
-        wm = config.custom.linux.desktop.wm;
         # Sway
         # display = status: "swaymsg 'output * power ${status}'"; \
         # Hyprland
         # display = status: "hyprctl dispatch dpms ${status}";
         # Niri
         display =
-          if wm.niri.enable then
+          if config.custom.linux.desktop.niri.enable then
             (status: "${pkgs.niri}/bin/niri msg action power-${status}-monitors")
           else
-            (status: "echo 'No WM configured, ignoring'");
+            (_: "echo 'No WM configured, ignoring'");
       in
       {
         enable = true;

@@ -8,6 +8,7 @@
     hicolor-icon-theme
     awww
     file-roller
+    udiskie
     wtype
     wl-clipboard
     localsend

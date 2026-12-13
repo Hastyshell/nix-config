@@ -27,7 +27,7 @@
 - **编辑器**：
   - **Neovim** — 直接引入外部配置 [Hastyshell/diy.nvim](https://github.com/Hastyshell/diy.nvim)（`inputs.nvim-config`），并预装常用 LSP、formatter 与 linter（`nixd`、`lua-language-server`、`stylua`、`nixfmt`、`statix`、`deadnix`、`shellcheck`、`shfmt` 等）。
   - **Zed** — 桌面主机启用；Vim 模式并对齐 `diy.nvim` 键位，Catppuccin Mocha 主题，集成 `nixd`/`rust-analyzer`/`clangd`、direnv 与 Codex ACP。
-- **AI 与编码 Agent**：通过 `llm-agents.nix` 提供 Claude Code、Codex（支持可选代理包装）、ChatGPT/Codex 桌面端、T3 Code 与 Antigravity CLI。
+- **AI 与编码 Agent**：通过 `llm-agents.nix` 提供 Claude Code、Codex、ChatGPT/Codex 桌面端、T3 Code 与 Antigravity CLI。
 - **Linux 桌面（Wayland）**：Niri（`niri-flake`）、greetd（可选 SDDM）、Waybar、Walker、Alacritty、mako + avizo、swaylock（可选 swayidle）、kanshi、fcitx5、Thunar、Stylix、Sunshine，以及自定义包（`satty-shot`、`xwechat`、`assets`）。
 - **macOS 桌面**：nix-darwin、nix-homebrew（声明式 brew/cask）、macOS 系统偏好与 Dock 布局、iTerm2、Maccy、Stats、IntelliJ IDEA。
 
@@ -51,7 +51,7 @@
 │   ├── system/        # 通用、NixOS 与 nix-darwin 系统模块
 │   └── home/          # 通用 CLI、跨平台桌面、Linux 桌面与 Darwin 桌面模块
 ├── options/           # 自定义功能开关（options/default.nix）
-├── overlays/          # nixpkgs overlays（unstable、llm-agents、niri、NUR）
+├── overlays/          # nixpkgs overlays（llm-agents、mypkgs、包覆盖）
 └── pkgs/              # 自定义包（内部 pkgs.mypkgs.*，外部扁平暴露为 packages.*）
 ```
 
@@ -60,6 +60,10 @@
 以下命令均在仓库根目录执行。
 
 ### NixOS
+
+[NixOS 配置指南](./hosts/nixos/README.md) 从一台无桌面主机开始，介绍如何注册机器、选择桌面模块并验证配置。
+
+两台桌面机都显式选择了 greetd。要切换到 SDDM，在该机器的 `globalOptions.custom` 中设置 `nixos.desktop.displayManager = "sddm";`。
 
 ```bash
 # 首次切换（尚未安装 nh 时）
@@ -81,9 +85,11 @@ sudo -E -H nix --extra-experimental-features "nix-command flakes" \
 sudo darwin-rebuild switch --flake .#hasty-mba
 ```
 
-首次 `/etc` 接管、Homebrew 已有应用冲突、代理与预取以及配置校验等细节见 [`hosts/darwin/README.md`](./hosts/darwin/README.md)。
+注册新 Mac、验证配置及处理部署问题的步骤见 [macOS 配置指南](./hosts/darwin/README.md)。
 
 ### 独立 Home Manager
+
+为已有 Linux 账号添加配置、填写实际主目录和选择用户模块的步骤见 [Home Manager 配置指南](./hosts/home/README.md)。
 
 ```bash
 nix --extra-experimental-features "nix-command flakes" \
@@ -103,7 +109,7 @@ nix flake check --no-build
 
 GitHub Actions（[`.github/workflows/ci.yml`](./.github/workflows/ci.yml)）会跳过 Draft PR 和纯文档改动。Nix 相关改动会执行 `nix fmt`、`nix flake check --no-build` 和 NixOS dry-run 评估；修改 `pkgs/` 或 `flake.nix` 时构建自定义包；更新 `flake.lock`（或手动触发 `workflow_dispatch`）时执行完整 NixOS 构建。
 
-CI 与系统 Nix 配置（[`modules/system/common/nix.nix`](./modules/system/common/nix.nix)、[`modules/system/darwin/common/nix.nix`](./modules/system/darwin/common/nix.nix)）均启用了 `https://cache.numtide.com`（配合 `cache.nixos.org` 和 `nix-community.cachix.org`），避免 `llm-agents.nix` 中的大型包（如 `codex`）从源码编译。
+CI 与共享系统 Nix 配置（[`modules/system/common/nix.nix`](./modules/system/common/nix.nix)）均启用了 `https://cache.numtide.com`（配合 `cache.nixos.org` 和 `nix-community.cachix.org`），避免 `llm-agents.nix` 中的大型包（如 `codex`）从源码编译。
 
 ## 致谢
 

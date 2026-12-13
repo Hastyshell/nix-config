@@ -2,6 +2,7 @@
 {
   hostname = "vmware-desktop";
   username = "hastyshell";
+  homeDirectory = "/home/hastyshell";
   fullName = "Hastyshell";
   email = "tangsiyang2001@foxmail.com";
   modules = [
@@ -17,12 +18,16 @@
     self.homeModules.desktop
     self.homeModules.linux.desktop
   ];
-  globalOptions = {
-    custom.linux.desktop.wm.niri.enable = true;
-    custom.linux.desktop.launcher.walker.enable = true;
-    custom.nixos.desktop.displayManager.greetd.enable = true;
-    custom.linux.desktop.fileManager.thunar.enable = true;
-    # custom.linux.desktop.swayidle.enable = true;
-    custom.nixos.desktop.remoteDesktop.sunshine.enable = true;
+  globalOptions.custom = {
+    nixos = {
+      desktop.displayManager = "greetd";
+      desktop.remoteDesktop.sunshine.enable = true;
+    };
+    linux.desktop = {
+      niri.enable = true;
+      walker.enable = true;
+      thunar.enable = true;
+      # swayidle.enable = true;
+    };
   };
 }

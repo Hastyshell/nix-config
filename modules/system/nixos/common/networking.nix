@@ -1,22 +1,10 @@
 {
-  lib,
-  pkgs,
-  inputs,
-  ...
-}:
-{
   networking = {
-    networkmanager.enable = true;
     # Use an NTP server located in the mainland of China to synchronize the system time
     timeServers = [
       "ntp.aliyun.com" # Aliyun NTP Server
       "ntp.tencent.com" # Tencent NTP Server
     ];
-  };
-
-  programs.clash-verge = {
-    enable = true;
-    autoStart = true;
   };
 
   # =============================================================
@@ -44,27 +32,13 @@
   #
   # =============================================================
 
-  # make the tailscale command usable to users
-  environment.systemPackages = [ pkgs.tailscale ];
-
   # enable the tailscale service
   services.tailscale = {
     enable = true;
-    port = 41641;
-    interfaceName = "tailscale0";
     # allow the Tailscale UDP port through the firewall
     openFirewall = true;
 
     useRoutingFeatures = "client";
     extraSetFlags = [ "--accept-routes" ];
-  };
-
-  programs.wireshark = {
-    enable = true;
-    package = pkgs.wireshark;
-    # Whether to allow users in the 'wireshark' group to capture network traffic(via a setcap wrapper).
-    dumpcap.enable = true;
-    # Whether to allow users in the 'wireshark' group to capture USB traffic (via udev rules).
-    usbmon.enable = false;
   };
 }

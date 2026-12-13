@@ -10,7 +10,12 @@
       desktop = import ./nixos/desktop;
     };
     darwinModules = {
-      default = import ./darwin/common;
+      default = {
+        imports = [
+          ./common
+          ./darwin/common
+        ];
+      };
     };
   };
 }

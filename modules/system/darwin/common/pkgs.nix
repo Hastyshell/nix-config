@@ -1,8 +1,5 @@
 { pkgs, ... }:
 {
-  environment.systemPackages = with pkgs; [
-    curl
-    git
-    wget
-  ];
+  # NixOS already includes curl in its core packages.
+  environment.systemPackages = [ pkgs.curl ];
 }

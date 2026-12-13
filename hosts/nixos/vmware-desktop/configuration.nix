@@ -25,22 +25,15 @@
 
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
+  time.timeZone = "Asia/Shanghai";
+  networking.networkmanager.enable = true;
+
   # Configure network proxy if necessary
   networking.proxy.default = "http://192.168.0.145:20172";
   networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
   virtualisation.vmware.guest.enable = true;
-  environment.systemPackages = [ pkgs.open-vm-tools ];
   services.xserver.videoDrivers = [ "vmware" ];
-
-  # Set your time zone.
-  time.timeZone = "Asia/Shanghai";
-
-  # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "us";
-    variant = "";
-  };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.hastyshell = {

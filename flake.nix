@@ -15,11 +15,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nur = {
-      url = "github:nix-community/NUR";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.2.0";
 
@@ -93,9 +88,10 @@
         {
           _module.args.pkgs = import nixpkgs {
             inherit system;
-            overlays = import ./overlays { inherit inputs; } ++ [
-              (_: super: {
-                mypkgs = import ./pkgs { pkgs = super; };
+            overlays = [
+              (import ./overlays { inherit inputs; })
+              (final: _prev: {
+                mypkgs = import ./pkgs { pkgs = final; };
               })
             ];
             config = {
@@ -114,7 +110,7 @@
             ];
           };
           packages =
-            import ./pkgs { inherit pkgs; }
+            pkgs.mypkgs
             // pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
               darwin-rebuild = inputs.nix-darwin.packages.${system}.darwin-rebuild;
             };

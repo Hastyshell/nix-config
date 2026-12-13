@@ -2,14 +2,13 @@
   lib,
   config,
   pkgs,
-  inputs,
   ...
 }:
 let
   custom-sddm-astronaut = pkgs.sddm-astronaut.override { embeddedTheme = "astronaut"; };
 in
 {
-  config = lib.mkIf config.custom.nixos.desktop.displayManager.sddm.enable {
+  config = lib.mkIf (config.custom.nixos.desktop.displayManager == "sddm") {
     services.displayManager.sddm = {
       enable = true;
       package = pkgs.kdePackages.sddm;

@@ -1,1 +1,3 @@
-{ }
+{
+  time.timeZone = "Asia/Shanghai";
+}
