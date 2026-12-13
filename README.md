@@ -61,7 +61,7 @@ Run commands from the repository root.
 
 ### NixOS
 
-Register machines in the `hosts` or `homes` list for their platform. Each host declares its identity, home directory and modules. For a headless NixOS host, omit the desktop modules from both `modules` and `homeModules` and leave desktop options unset.
+The [NixOS setup guide](./hosts/nixos/README.md) starts with a headless host and shows how to select desktop modules.
 
 Both desktops select greetd explicitly. To switch one to SDDM, set `nixos.desktop.displayManager = "sddm";` inside its `globalOptions.custom` block.
 
@@ -85,9 +85,11 @@ sudo -E -H nix --extra-experimental-features "nix-command flakes" \
 sudo darwin-rebuild switch --flake .#hasty-mba
 ```
 
-See [`hosts/darwin/README.md`](./hosts/darwin/README.md) for `/etc` takeover, Homebrew app conflicts, proxy/prefetching, and verification commands.
+See the [macOS setup guide](./hosts/darwin/README.md) to register a Mac, verify its configuration and resolve deployment issues.
 
 ### Standalone Home Manager
+
+Follow the [standalone setup guide](./hosts/home/README.md) to add a Linux account and choose its modules.
 
 ```bash
 nix --extra-experimental-features "nix-command flakes" \
@@ -107,7 +109,7 @@ nix flake check --no-build
 
 GitHub Actions ([`.github/workflows/ci.yml`](./.github/workflows/ci.yml)) skips draft PRs and docs-only changes. On Nix changes it runs `nix fmt`, `nix flake check --no-build`, and NixOS dry-run evaluation; it builds custom packages when `pkgs/` or `flake.nix` changes, and runs full NixOS builds on `flake.lock` updates (or manual `workflow_dispatch`).
 
-Both CI and system Nix configs ([`modules/system/common/nix.nix`](./modules/system/common/nix.nix), [`modules/system/darwin/common/nix.nix`](./modules/system/darwin/common/nix.nix)) include `https://cache.numtide.com` alongside `cache.nixos.org` and `nix-community.cachix.org` so large `llm-agents.nix` packages (such as `codex`) pull prebuilt binaries instead of compiling from source.
+Both CI and the shared system Nix config ([`modules/system/common/nix.nix`](./modules/system/common/nix.nix)) include `https://cache.numtide.com` alongside `cache.nixos.org` and `nix-community.cachix.org` so large `llm-agents.nix` packages (such as `codex`) pull prebuilt binaries instead of compiling from source.
 
 ## Acknowledgements
 

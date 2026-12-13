@@ -1,8 +1,7 @@
 # AGENTS.md
 
-Personal NixOS + Home Manager flake config (**flake-parts**, `x86_64-linux`).
-NixOS hosts: `hasty-desktop`, `vmware-desktop` (Home Manager as NixOS module).
-Standalone Home Manager hosts: `hasty-earningd` (non-NixOS, `homeConfigurations` output).
+Personal flake-parts configuration for NixOS, nix-darwin and standalone Home Manager.
+See [hosts/AGENTS.md](./hosts/AGENTS.md) for host registration and module selection.
 
 ## Repository Layout
 
@@ -10,14 +9,18 @@ Standalone Home Manager hosts: `hasty-earningd` (non-NixOS, `homeConfigurations`
 flake.nix          # Entrypoint: inputs, perSystem config, formatter
 hosts/
   nixos/           # NixOS host definitions (<hostname>/)
+  darwin/          # nix-darwin host definitions (<hostname>/)
   home/            # Standalone Home Manager host definitions (<hostname>/)
 modules/
   home/            # Home Manager modules
     common/        #   Cross-platform CLI/shell tools (included in homeModules.default)
     linux/         #   Linux-specific HM modules
+      cli.nix      #     Optional user tools (homeModules.linux.cli)
       desktop/     #     Desktop environment (homeModules.linux.desktop)
+    darwin/        #   macOS-specific HM modules
   system/          # NixOS / system modules
-    common/        #   Cross-platform system config (included in nixosModules.default)
+    common/        #   Shared by nixosModules.default and darwinModules.default
+    darwin/        #   macOS-specific system modules
     nixos/         #   NixOS-specific modules
       common/      #     Base NixOS config (included in nixosModules.default)
       desktop/     #     Desktop system config (nixosModules.desktop)

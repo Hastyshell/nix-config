@@ -61,7 +61,7 @@
 
 ### NixOS
 
-在对应平台的 `hosts` 或 `homes` 列表里注册机器。每台机器单独声明用户身份、主目录和模块。无桌面的 NixOS 主机可在 `modules` 和 `homeModules` 中省略桌面模块，并留空桌面选项。
+[NixOS 配置指南](./hosts/nixos/README.md) 从一台无桌面主机开始，介绍如何注册机器、选择桌面模块并验证配置。
 
 两台桌面机都显式选择了 greetd。要切换到 SDDM，在该机器的 `globalOptions.custom` 中设置 `nixos.desktop.displayManager = "sddm";`。
 
@@ -85,9 +85,11 @@ sudo -E -H nix --extra-experimental-features "nix-command flakes" \
 sudo darwin-rebuild switch --flake .#hasty-mba
 ```
 
-首次 `/etc` 接管、Homebrew 已有应用冲突、代理与预取以及配置校验等细节见 [`hosts/darwin/README.md`](./hosts/darwin/README.md)。
+注册新 Mac、验证配置及处理部署问题的步骤见 [macOS 配置指南](./hosts/darwin/README.md)。
 
 ### 独立 Home Manager
+
+为已有 Linux 账号添加配置、填写实际主目录和选择用户模块的步骤见 [Home Manager 配置指南](./hosts/home/README.md)。
 
 ```bash
 nix --extra-experimental-features "nix-command flakes" \
@@ -107,7 +109,7 @@ nix flake check --no-build
 
 GitHub Actions（[`.github/workflows/ci.yml`](./.github/workflows/ci.yml)）会跳过 Draft PR 和纯文档改动。Nix 相关改动会执行 `nix fmt`、`nix flake check --no-build` 和 NixOS dry-run 评估；修改 `pkgs/` 或 `flake.nix` 时构建自定义包；更新 `flake.lock`（或手动触发 `workflow_dispatch`）时执行完整 NixOS 构建。
 
-CI 与系统 Nix 配置（[`modules/system/common/nix.nix`](./modules/system/common/nix.nix)、[`modules/system/darwin/common/nix.nix`](./modules/system/darwin/common/nix.nix)）均启用了 `https://cache.numtide.com`（配合 `cache.nixos.org` 和 `nix-community.cachix.org`），避免 `llm-agents.nix` 中的大型包（如 `codex`）从源码编译。
+CI 与共享系统 Nix 配置（[`modules/system/common/nix.nix`](./modules/system/common/nix.nix)）均启用了 `https://cache.numtide.com`（配合 `cache.nixos.org` 和 `nix-community.cachix.org`），避免 `llm-agents.nix` 中的大型包（如 `codex`）从源码编译。
 
 ## 致谢
 
