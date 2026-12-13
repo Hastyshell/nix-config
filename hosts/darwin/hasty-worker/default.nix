@@ -1,5 +1,25 @@
+{ self, ... }:
 {
   hostname = "hasty-worker";
+  username = "hastyshell";
+  homeDirectory = "/Users/hastyshell";
   fullName = "Siyang Tang";
-  homeModules = [ ./home.nix ];
+  email = "tangsiyang2001@gmail.com";
+  system = "aarch64-darwin";
+
+  modules = [
+    self.customOptions
+    ./configuration.nix
+    self.darwinModules.default
+  ];
+
+  homeModules = [
+    self.customOptions
+    ./home.nix
+    self.homeModules.default
+    self.homeModules.desktop
+    self.homeModules.darwin.desktop
+  ];
+
+  globalOptions = { };
 }

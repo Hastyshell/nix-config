@@ -2,6 +2,7 @@
 {
   imports = [
     ./chrome.nix
+    ./networking.nix
     ./peripherals.nix
     ./stylix.nix
     ./niri.nix
@@ -11,6 +12,8 @@
     ./thunar.nix
     ./sunshine.nix
   ];
+
+  services.flatpak.enable = true;
 
   services.xserver = {
     enable = true;

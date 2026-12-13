@@ -61,14 +61,9 @@ Run commands from the repository root.
 
 ### NixOS
 
-Set per-host overrides in `hosts/nixos/<hostname>/default.nix`. For example, to select SDDM instead of the default greetd and enable Waybar, add these settings to the host record.
+Register machines in the `hosts` or `homes` list for their platform. Each host declares its identity, home directory and modules. For a headless NixOS host, omit the desktop modules from both `modules` and `homeModules` and leave desktop options unset.
 
-```nix
-globalOptions.custom = {
-  nixos.desktop.displayManager = "sddm";
-  linux.desktop.waybar.enable = true;
-};
-```
+Both desktops select greetd explicitly. To switch one to SDDM, set `nixos.desktop.displayManager = "sddm";` inside its `globalOptions.custom` block.
 
 ```bash
 # First switch (before nh is installed)

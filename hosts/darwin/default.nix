@@ -8,23 +8,22 @@ let
   mkHost =
     {
       hostname,
-      username ? "hastyshell",
-      fullName ? "Hastyshell",
-      email ? "tangsiyang2001@gmail.com",
-      system ? "aarch64-darwin",
-      modules ? [ ],
-      homeModules ? [ ],
+      username,
+      homeDirectory,
+      fullName,
+      email,
+      system,
+      modules,
+      homeModules,
+      globalOptions,
     }:
-    let
-      homeDirectory = "/Users/${username}";
-    in
     {
       name = hostname;
       value = inputs.nix-darwin.lib.darwinSystem {
         inherit system;
         specialArgs = { inherit inputs; };
         modules = modules ++ [
-          self.darwinModules.default
+          globalOptions
           inputs.home-manager.darwinModules.home-manager
           {
             nixpkgs.hostPlatform = system;
@@ -43,16 +42,9 @@ let
               backupFileExtension = "bak";
               extraSpecialArgs = { inherit inputs; };
               users.${username} = {
-                imports = homeModules ++ [
-                  self.homeModules.default
-                  self.homeModules.desktop
-                  self.homeModules.darwin.desktop
-                ];
+                imports = homeModules ++ [ globalOptions ];
+                home.stateVersion = "25.11";
                 targets.darwin.copyApps.enable = true;
-                home = {
-                  inherit username homeDirectory;
-                  stateVersion = "25.11";
-                };
                 programs.git.settings.user = {
                   name = fullName;
                   inherit email;
@@ -63,11 +55,13 @@ let
         ];
       };
     };
+
+  hosts = [
+    (import ./hasty-homeserver { inherit self; })
+    (import ./hasty-mba { inherit self; })
+    (import ./hasty-worker { inherit self; })
+  ];
 in
 {
-  flake.darwinConfigurations = builtins.listToAttrs [
-    (mkHost (import ./hasty-homeserver))
-    (mkHost (import ./hasty-mba))
-    (mkHost (import ./hasty-worker))
-  ];
+  flake.darwinConfigurations = builtins.listToAttrs (map mkHost hosts);
 }

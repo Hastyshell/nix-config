@@ -25,6 +25,9 @@
 
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
+  time.timeZone = "Asia/Shanghai";
+  networking.networkmanager.enable = true;
+
   # Configure network proxy if necessary
   networking.proxy.default = "http://192.168.0.145:20172";
   networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";

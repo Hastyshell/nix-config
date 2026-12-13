@@ -1,9 +1,13 @@
+{ self, ... }:
 {
   hostname = "hasty-earningd";
+  username = "hastyshell";
+  homeDirectory = "/home/hastyshell";
   fullName = "Siyang Tang";
   email = "tangsiyang@xiaohongshu.com";
   system = "aarch64-linux";
   homeModules = [
+    self.homeModules.default
     (
       { lib, ... }:
       {

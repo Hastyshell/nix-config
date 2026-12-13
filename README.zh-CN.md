@@ -61,14 +61,9 @@
 
 ### NixOS
 
-在 `hosts/nixos/<hostname>/default.nix` 中覆盖桌面默认值。例如，在主机配置中加入以下两项即可将默认的 greetd 换成 SDDM，并启用 Waybar。
+在对应平台的 `hosts` 或 `homes` 列表里注册机器。每台机器单独声明用户身份、主目录和模块。无桌面的 NixOS 主机可在 `modules` 和 `homeModules` 中省略桌面模块，并留空桌面选项。
 
-```nix
-globalOptions.custom = {
-  nixos.desktop.displayManager = "sddm";
-  linux.desktop.waybar.enable = true;
-};
-```
+两台桌面机都显式选择了 greetd。要切换到 SDDM，在该机器的 `globalOptions.custom` 中设置 `nixos.desktop.displayManager = "sddm";`。
 
 ```bash
 # 首次切换（尚未安装 nh 时）

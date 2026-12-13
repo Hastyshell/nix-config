@@ -9,7 +9,6 @@ in
     ./pkgs.nix
   ];
 
-  time.timeZone = "Asia/Shanghai";
   programs.zsh.enable = true;
 
   environment.variables.EDITOR = vimCmd;

@@ -1,7 +1,7 @@
 { config, ... }:
 let
   username = config.system.primaryUser;
-  homeDirectory = "/Users/${username}";
+  homeDirectory = config.users.users.${username}.home;
   dockApps = [
     "/System/Applications/Apps.app"
     "/Applications/Clash Verge.app"
