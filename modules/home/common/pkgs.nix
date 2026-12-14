@@ -25,7 +25,7 @@
       rclone
       rsync
       gh
-      tea
+      gitea-cli
 
       hunspell # Spell checker
       ffmpeg-full
